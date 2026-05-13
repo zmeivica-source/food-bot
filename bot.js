@@ -20,7 +20,8 @@ async function getPhoto(fileId) {
 async function gemini(img) {
   const body = JSON.stringify({ contents: [{ parts: [{ text: PROMPT }, { inline_data: { mime_type: "image/jpeg", data: img } }] }] });
   return new Promise(function(resolve, reject) {
-    const req = https.request({ hostname: "generativelanguage.googleapis.com", path: "/v1beta/models/gemini-1.5-flash:generateContent?key=" + GEMINI_API_KEY, method: "POST", headers: { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body) } }, function(res) {
+    const req = https.request({ hostname: "generativelanguage.googleapis.com", path: "/v1beta/models/gemini-2.0-flash:generateContent?key=
+" + GEMINI_API_KEY, method: "POST", headers: { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body) } }, function(res) {
       let d = "";
       res.on("data", function(c) { d += c; });
       res.on("end", function() {
