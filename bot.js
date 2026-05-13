@@ -100,7 +100,8 @@ bot.on("photo", async (msg) => {
 });
 
 bot.on("message", (msg) => {
-  if (msg.photo || msg.text.startsWith("/")) return;
+  if (msg.photo || msg.text?.startsWith("/")) return;
+
   bot.sendMessage(msg.chat.id, "Отправь фото тарелки с едой, и я посчитаю КБЖУ!");
 });
 
